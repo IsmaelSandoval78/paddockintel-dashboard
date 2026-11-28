@@ -10,6 +10,10 @@ race_id: 1189
 translation_group_id: "e47681e0-cd99-4c4c-9a6e-375ec61f9691"
 tags: ["featured", "race-intel", "data-desk"]
 
+corrections:
+  - date: "2026-11-28T21:56:56+00:00"
+    note: "Update: added Kimi Antonelli's comments to Motorsport.com, in which he said he struggled in sector two, Toto Wolff's explanation of the run order to Sky, reported by RaceFans, and Antonelli's radio message as published in Formula 1's team radio clips."
+
 stats:
   - value: "0.154"
     label: "RUSSELL'S GAIN IN SECTOR 2"
@@ -47,13 +51,17 @@ sources:
     url: "https://openf1.org/"
   - name: "PaddockIntel database — 2026 qualifying, standings and Lusail results 2021-2025"
     url: "https://hub.paddockintel.com/season/2026/"
+  - name: "Motorsport.com — Kimi Antonelli explains Qatar GP qualifying frustration (November 28, 2026)"
+    url: "https://www.motorsport.com/f1/news/kimi-antonelli-questions-mercedes-f1-qatar-qualifying-call-need-to-review/10878748/"
+  - name: "RaceFans — Wolff explains why Mercedes did not follow Antonelli's request in qualifying (November 28, 2026)"
+    url: "https://www.racefans.net/2026/11/28/wolff-explains-why-mercedes-did-not-follow-antonellis-request-in-qualifying/"
 ---
 
 ## What happened
 
 George Russell took pole for the Qatar Grand Prix with a 1:21.695, 0.128s ahead of Kimi Antonelli for an all-Mercedes front row, according to the FIA's provisional qualifying classification. Lando Norris and Oscar Piastri start on the second row, Isack Hadjar fifth and Max Verstappen sixth. It is Russell's sixth pole of 2026 in PaddockIntel's database, and it ended a weekend in which Antonelli had topped all three practice sessions.
 
-Russell set the time on his first Q3 run. On the final run he went 0.019s slower, a 1:21.714, while Antonelli improved to his best lap of the session. Antonelli was unhappy with the order Mercedes sent its cars out for that run. "I had a good feeling going into Q3, but that last run I wanted to go at the back but they sent me first," he said, RaceFans reports. The Race says the radio exchange with his race engineer, Peter Bonnington, suggested he wanted the option to run behind Russell.
+Russell set the time on his first Q3 run. On the final run he went 0.019s slower, a 1:21.714, while Antonelli improved to his best lap of the session. Antonelli was unhappy with the order Mercedes sent its cars out for that run. "I had a good feeling going into Q3, but that last run I wanted to go at the back but they sent me first," he said, RaceFans reports. The Race says the radio exchange with his race engineer, Peter Bonnington, suggested he wanted the option to run behind Russell. Antonelli later admitted where the lap went: "On my side, I struggled a lot in sector two today. I just couldn't get the sequence together," he said, Motorsport.com reports, while maintaining that the run order "definitely had an impact". Team principal Toto Wolff told Sky that Mercedes sent him out first for "a good reason": "We never want to be caught out, not making it over the line," RaceFans reports, referring to the need for a proper out-lap before the chequered flag. In the team radio clips Formula 1 published, Antonelli told Bonnington after the session: "If I please ask something, please do it."
 
 ## Why it happened
 

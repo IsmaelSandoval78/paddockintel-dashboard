@@ -10,6 +10,10 @@ race_id: 1189
 translation_group_id: "e47681e0-cd99-4c4c-9a6e-375ec61f9691"
 tags: ["featured", "race-intel", "data-desk"]
 
+corrections:
+  - date: "2026-11-28T21:56:56+00:00"
+    note: "Actualización: se añadieron las declaraciones de Kimi Antonelli a Motorsport.com, en las que dijo que sufrió en el sector dos, la explicación de Toto Wolff a Sky sobre el orden de salida, recogida por RaceFans, y el mensaje de radio de Antonelli publicado en los clips de radio de la Fórmula 1."
+
 stats:
   - value: "0.154"
     label: "VENTAJA DE RUSSELL EN EL SECTOR 2"
@@ -47,13 +51,17 @@ sources:
     url: "https://openf1.org/"
   - name: "Base de datos de PaddockIntel — clasificaciones, campeonatos de 2026 y resultados en Lusail 2021-2025"
     url: "https://hub.paddockintel.com/season/2026/"
+  - name: "Motorsport.com — Kimi Antonelli explains Qatar GP qualifying frustration (28 de noviembre de 2026)"
+    url: "https://www.motorsport.com/f1/news/kimi-antonelli-questions-mercedes-f1-qatar-qualifying-call-need-to-review/10878748/"
+  - name: "RaceFans — Wolff explains why Mercedes did not follow Antonelli's request in qualifying (28 de noviembre de 2026)"
+    url: "https://www.racefans.net/2026/11/28/wolff-explains-why-mercedes-did-not-follow-antonellis-request-in-qualifying/"
 ---
 
 ## Qué pasó
 
 George Russell logró la pole del Gran Premio de Catar con 1:21.695, 0,128 s por delante de Kimi Antonelli en una primera fila completa de Mercedes, según la clasificación provisional de la FIA. Lando Norris y Oscar Piastri forman la segunda fila, Isack Hadjar sale quinto y Max Verstappen sexto. Es la sexta pole de Russell en 2026 en la base de datos de PaddockIntel, y cerró un fin de semana en el que Antonelli había sido el más rápido en las tres sesiones de libres.
 
-Russell marcó el tiempo en su primer intento de la Q3. En el último fue 0,019 s más lento, con 1:21.714, mientras Antonelli mejoraba hasta su mejor vuelta de la sesión. Antonelli no quedó conforme con el orden en que Mercedes sacó sus autos a pista en ese intento. "Tenía buenas sensaciones al empezar la Q3, pero en ese último intento quería salir atrás y me mandaron primero", dijo, según RaceFans. The Race afirma que la conversación por radio con su ingeniero, Peter Bonnington, daba a entender que quería poder salir detrás de Russell.
+Russell marcó el tiempo en su primer intento de la Q3. En el último fue 0,019 s más lento, con 1:21.714, mientras Antonelli mejoraba hasta su mejor vuelta de la sesión. Antonelli no quedó conforme con el orden en que Mercedes sacó sus autos a pista en ese intento. "Tenía buenas sensaciones al empezar la Q3, pero en ese último intento quería salir atrás y me mandaron primero", dijo, según RaceFans. The Race afirma que la conversación por radio con su ingeniero, Peter Bonnington, daba a entender que quería poder salir detrás de Russell. Más tarde, Antonelli admitió dónde se le fue la vuelta: "Por mi parte, sufrí mucho hoy en el sector dos. No conseguía encadenar la secuencia", dijo, según Motorsport.com, aunque mantuvo que el orden de salida "sin duda tuvo un impacto". El director del equipo, Toto Wolff, dijo a Sky que Mercedes lo mandó primero por "una buena razón": "Nunca queremos que nos pille el tiempo y no llegar a cruzar la línea", según RaceFans, en referencia a la necesidad de hacer una buena vuelta de preparación antes de la bandera a cuadros. En los clips de radio que publicó la Fórmula 1, Antonelli le dijo a Bonnington tras la sesión: "Si pido algo, por favor, háganlo".
 
 ## Por qué pasó
 
