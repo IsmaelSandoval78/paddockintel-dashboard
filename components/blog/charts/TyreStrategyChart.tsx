@@ -38,6 +38,7 @@ export type TyreStrategyChartSpec = {
     stint?: string;
     compound?: string;
     laps?: string;
+    compounds?: Record<string, string>; // localized compound names, keyed SOFT | MEDIUM | ...
   };
 };
 
@@ -67,6 +68,7 @@ export default function TyreStrategyChart({ spec }: { spec: TyreStrategyChartSpe
     laps: 'Laps',
     ...spec.labels,
   };
+  const nameOf = (c: string) => L.compounds?.[c.toUpperCase()] ?? compoundOf(c).name;
 
   const W = 720;
   const labelW = 64;
@@ -99,7 +101,7 @@ export default function TyreStrategyChart({ spec }: { spec: TyreStrategyChartSpe
         {legend.map((c) => (
           <li key={c} className="flex items-center gap-1.5">
             <svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" fill={compoundOf(c).fill} /></svg>
-            {compoundOf(c).name}
+            {nameOf(c)}
           </li>
         ))}
         {anyUsed && (
@@ -148,7 +150,7 @@ export default function TyreStrategyChart({ spec }: { spec: TyreStrategyChartSpe
                   const laps = s.to - s.from + 1;
                   return (
                     <g key={j}>
-                      <title>{`${r.code} · ${L.stint} ${j + 1} · ${c.name}${s.used ? ` (${L.used.toLowerCase()})` : ''} · ${L.laps} ${s.from}–${s.to} (${laps})`}</title>
+                      <title>{`${r.code} · ${L.stint} ${j + 1} · ${nameOf(s.compound)}${s.used ? ` (${L.used.toLowerCase()})` : ''} · ${L.laps} ${s.from}–${s.to} (${laps})`}</title>
                       <rect x={x0} y={cy - barH / 2} width={w} height={barH} rx="4" fill={c.fill} />
                       {s.used && <rect x={x0} y={cy - barH / 2} width={w} height={barH} rx="4" fill="url(#tyre-used)" />}
                       {w >= 20 && (
@@ -190,7 +192,7 @@ export default function TyreStrategyChart({ spec }: { spec: TyreStrategyChartSpe
                 <tr key={`${r.code}-${j}`} className="border-t border-[color:var(--border-subtle)] text-[color:var(--text-1)]">
                   <td className="py-1 pr-3">{j === 0 ? r.code : ''}</td>
                   <td className="py-1 pr-3">{j + 1}</td>
-                  <td className="py-1 pr-3">{compoundOf(s.compound).name}{s.used ? ` (${L.used.toLowerCase()})` : ''}</td>
+                  <td className="py-1 pr-3">{nameOf(s.compound)}{s.used ? ` (${L.used.toLowerCase()})` : ''}</td>
                   <td className="py-1">{s.from}–{s.to} ({s.to - s.from + 1})</td>
                 </tr>
               )),
