@@ -602,7 +602,8 @@
   "shareButton": {
     "label": "Compartir",
     "copyLink": "Copiar link",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "endTitle": "Comparte esta nota"
   },
   "records": {
     "title": "Récords",

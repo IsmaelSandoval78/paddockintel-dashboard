@@ -106,7 +106,7 @@ export function ArticleScorecardButton({ data }: { data: ScorecardArticleData })
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="w-9 h-9 flex items-center justify-center border border-border-subtle text-text-1 hover:text-terracotta hover:border-terracotta transition-colors duration-150"
+        className="w-9 h-9 flex items-center justify-center rounded-[var(--radius-sm)] border border-border-subtle text-text-1 hover:text-terracotta hover:border-terracotta transition-colors duration-150"
         aria-label={t('cardLabel')}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

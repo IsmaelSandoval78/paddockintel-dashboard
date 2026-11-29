@@ -6,6 +6,7 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { createClient } from '@/lib/supabase/server';
 import { Link } from '@/lib/i18n/navigation';
 import ShareButton from '@/components/ui/ShareButton';
+import ShareBar from '@/components/ui/ShareBar';
 import { ArticleScorecardButton } from '@/components/scorecards/ArticleScorecard';
 import ArticleTOC from '@/components/blog/ArticleTOC';
 import ArticleCharts, { type ChartSpec } from '@/components/blog/ArticleCharts';
@@ -522,7 +523,7 @@ export async function renderArticle(locale: string, slug: string, members: boole
               )}
               <div className={`flex items-center gap-2 mt-5 ${terrain ? '' : 'pb-7 md:pb-9'}`}>
                 {articleCardData && <ArticleScorecardButton data={articleCardData} />}
-                <ShareButton url={pageUrl} title={title} />
+                <ShareButton url={pageUrl} title={title} showLabel />
               </div>
             </div>
             {terrain && <TerrainFigure terrain={terrain} className="relative m-0 -mt-2" />}
@@ -561,6 +562,9 @@ export async function renderArticle(locale: string, slug: string, members: boole
                 ) : (
                   <NewsletterCard />
                 )}
+
+                {/* End-of-story share row (same networks and UTM tagging as the header button) */}
+                <ShareBar url={pageUrl} title={title} />
 
                 {/* Google "preferred source" deeplink (Google News / Top Stories) */}
                 <PreferredSourceLink />
