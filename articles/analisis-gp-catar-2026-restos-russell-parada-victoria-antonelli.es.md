@@ -37,7 +37,7 @@ faq:
     a: "Red Bull y McLaren están empatados a 456 puntos, con Red Bull delante por desempate, cuatro victorias contra tres, así que lo decide la última carrera en Abu Dabi. Ferrari aseguró el segundo puesto con 531 puntos."
 
 corrections:
-  - date: "2026-11-29T18:20:00+00:00"
+  - date: "2026-11-29T18:01:00+00:00"
     note: "Actualizado con la clasificación provisional de la FIA, que coincide al milésimo con nuestras cifras del live timing; las declaraciones de Russell y Antonelli tras la carrera; la causa de la parada lenta de Leclerc, y su radio con el equipo. Los restos de Russell se le quedaron atascados en la vuelta 2, según RaceFans y Motorsport.com, no hacia la vuelta 29 como se daba a entender al principio, y el análisis del ritmo se revisó en consecuencia."
 
 sources:

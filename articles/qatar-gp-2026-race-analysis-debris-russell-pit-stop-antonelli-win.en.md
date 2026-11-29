@@ -37,7 +37,7 @@ faq:
     a: "Red Bull and McLaren are tied on 456 points, with Red Bull ahead on countback, four wins to three, so the final round in Abu Dhabi decides it. Ferrari sealed second place with 531 points."
 
 corrections:
-  - date: "2026-11-29T18:20:00+00:00"
+  - date: "2026-11-29T18:01:00+00:00"
     note: "Updated with the FIA's provisional classification, which matches our live timing figures to the thousandth; Russell's and Antonelli's post-race comments; the cause of Leclerc's slow stop; and Leclerc's team radio. Russell's debris dates from lap 2, according to RaceFans and Motorsport.com, not from around lap 29 as first implied, and the pace analysis was revised accordingly."
 
 sources:

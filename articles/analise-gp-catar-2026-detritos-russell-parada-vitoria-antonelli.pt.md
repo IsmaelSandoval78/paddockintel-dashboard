@@ -37,7 +37,7 @@ faq:
     a: "Red Bull e McLaren estão empatadas com 456 pontos, com a Red Bull à frente no desempate, quatro vitórias contra três, então a última etapa, em Abu Dhabi, decide. A Ferrari garantiu o segundo lugar com 531 pontos."
 
 corrections:
-  - date: "2026-11-29T18:20:00+00:00"
+  - date: "2026-11-29T18:01:00+00:00"
     note: "Atualizado com a classificação provisória da FIA, que coincide até o milésimo com os nossos números do live timing; as declarações de Russell e Antonelli depois da corrida; a causa da parada lenta de Leclerc e o rádio dele com a equipe. Os detritos ficaram presos no carro de Russell na volta 2, segundo o RaceFans e o Motorsport.com, e não perto da volta 29, como se dava a entender no início, e a análise do ritmo foi revisada."
 
 sources:
