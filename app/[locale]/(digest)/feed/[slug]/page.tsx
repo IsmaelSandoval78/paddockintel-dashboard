@@ -4,6 +4,7 @@ import { getTranslations, getFormatter, setRequestLocale } from 'next-intl/serve
 import { createClient } from '@/lib/supabase/server';
 import { Link } from '@/lib/i18n/navigation';
 import ShareButton from '@/components/ui/ShareButton';
+import ShareBar from '@/components/ui/ShareBar';
 import NewsletterBand from '@/components/home-dusk/NewsletterBand';
 import PreferredSourceLink from '@/components/blog/PreferredSourceLink';
 import HubContext from '@/components/feed-dusk/HubContext';
@@ -350,7 +351,7 @@ export default async function FeedItemPage({ params }: { params: PageParams }) {
               <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="text-[color:var(--dusk-peach)] hover:underline">
                 {t('originallyReportedBy', { source: item.source_name })} ↗
               </a>
-              <ShareButton url={pageUrl} title={text.headline} />
+              <ShareButton url={pageUrl} title={text.headline} showLabel />
             </div>
             {/* Corrections and updates, dated and public (EEAT; promised on /about) */}
             {corrections.length > 0 && (
@@ -437,6 +438,9 @@ export default async function FeedItemPage({ params }: { params: PageParams }) {
                     {t('itemPage.inIssue', { n: issueVol })}
                   </Link>
                 )}
+
+                {/* End-of-story share row (same networks and UTM tagging as the header button) */}
+                <ShareBar url={pageUrl} title={text.headline} />
 
                 {/* Google "preferred source" deeplink (Google News / Top Stories) */}
                 <PreferredSourceLink />
