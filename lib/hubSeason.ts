@@ -5,6 +5,8 @@ import { createClient } from '@/lib/supabase/server';
 import { editorialToday } from '@/lib/dates';
 import { getLatestStandingsRaceId } from '@/lib/latestRace';
 import { GP_POINTS, SPRINT_WIN_POINTS, clinchPoints } from '@/lib/titleStakes';
+
+const SPRINT_SECOND_POINTS = 7;
 import { poleToWinAt } from '@/app/[locale]/(blog)/magazine-home/dusk-data';
 
 type Client = ReturnType<typeof createClient>;
@@ -30,6 +32,8 @@ export type HubSeason = {
   totalRounds: number;
   racesLeft: number;
   pointsLeft: number;
+  // Most a team can still add: a one-two in every remaining race and sprint.
+  teamPointsLeft: number;
   rounds: SeasonRound[];
   // Cumulative points after each round 1..lastRound, top five of the current standings.
   series: Array<{ code: string; surname: string; points: number[] }>;
@@ -183,6 +187,7 @@ export async function getHubSeason(locale: string): Promise<HubSeason | null> {
   if (!standings.length) return null;
 
   const pointsLeft = after.reduce((sum, r) => sum + GP_POINTS[0] + (r.sprint_date ? SPRINT_WIN_POINTS : 0), 0);
+  const teamPointsLeft = after.reduce((sum, r) => sum + GP_POINTS[0] + GP_POINTS[1] + (r.sprint_date ? SPRINT_WIN_POINTS + SPRINT_SECOND_POINTS : 0), 0);
   const roundsLedBy = (id: number) => [...leaderAt.values()].filter((l) => l === id).length;
   const [first, second] = standings;
   let leadSince = lastRound;
@@ -335,6 +340,7 @@ export async function getHubSeason(locale: string): Promise<HubSeason | null> {
     totalRounds: races.length,
     racesLeft: after.length,
     pointsLeft,
+    teamPointsLeft,
     rounds,
     series,
     standings,

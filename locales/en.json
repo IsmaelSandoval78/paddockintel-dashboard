@@ -1713,7 +1713,13 @@
       "editions": "{n, plural, one {Grand Prix} other {Grands Prix}} since {year}",
       "topWins": "{n, plural, one {win} other {wins}} for {names}, the most",
       "recent": "Recent winners",
-      "recentRow": "{year} {name} · from P{grid}"
+      "recentRow": "{year} {name} · from P{grid}",
+      "openKicker": "Still to be decided",
+      "openDrivers": "Drivers",
+      "openConstructors": "Constructors",
+      "openRange": "P{from}–P{to}",
+      "openNote": "A position is still open while the car behind is within reach of the one ahead: {driverMax} points are left for a driver and {teamMax} for a team. Ties go to the most wins.",
+      "openSource": "Supabase driver and constructor standings after round {round}"
     },
     "form": {
       "title": "Who's in form",
