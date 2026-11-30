@@ -26,6 +26,48 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return localizedPageMeta(locale, '/', 'hub');
 }
 
+// Runs of consecutive positions where each car is within `max` points of the one ahead: the order
+// inside a run can still change in the races left. Countback ties are not modelled here.
+function openRuns<T extends { position: number; points: number }>(rows: T[], max: number, from: number, to: number): T[][] {
+  const runs: T[][] = [];
+  let cur: T[] = [];
+  for (const r of rows.filter((x) => x.position >= from && x.position <= to)) {
+    if (cur.length && cur[cur.length - 1].points - r.points <= max) cur.push(r);
+    else {
+      if (cur.length > 1) runs.push(cur);
+      cur = [r];
+    }
+  }
+  if (cur.length > 1) runs.push(cur);
+  return runs;
+}
+
+type OpenRow = { key: string; name: string; teamRef: string; position: number; points: number };
+
+function OpenRunList({ title, runs, range }: { title: string; runs: OpenRow[][]; range: (from: number, to: number) => string }) {
+  if (!runs.length) return null;
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="dusk-mono text-[11px] uppercase tracking-[0.06em] text-[color:var(--dusk-muted)]">{title}</span>
+      <ul className="list-none m-0 p-0">
+        {runs.map((run) => (
+          <li key={run[0].key} className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-3 py-2.5 border-t border-[color:var(--dusk-line)] text-[14px]">
+            <span className="dusk-mono text-[color:var(--dusk-ink-2)]">{range(run[0].position, run[run.length - 1].position)}</span>
+            <span className="flex flex-wrap gap-x-4 gap-y-1">
+              {run.map((r) => (
+                <span key={r.key} className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full" style={{ background: teamVar(r.teamRef) }} />
+                  {r.name} <span className="dusk-mono tabular-nums text-[color:var(--dusk-ink-2)]">{r.points}</span>
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const [t, tFlag, format, season] = await Promise.all([
@@ -107,6 +149,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   // ── 04 · Stakes: the next five behind the leader ──
   const rivals = season.standings.slice(1, 6).map((s) => ({ surname: s.surname, teamRef: s.teamRef, points: s.points }));
+  // Once the title is decided, section 04 shows the fights still open instead of the title race.
+  const titleDecided = season.title.state === 'decided' && pointsLeft > 0;
+  const driverRuns: OpenRow[][] = titleDecided
+    ? openRuns(season.standings, pointsLeft, 2, 10).map((run) => run.map((s) => ({ key: s.ref, name: s.surname, teamRef: s.teamRef, position: s.position, points: s.points })))
+    : [];
+  const teamRuns: OpenRow[][] = titleDecided
+    ? openRuns(season.constructors, season.teamPointsLeft, 1, 10).map((run) => run.map((c) => ({ key: c.ref, name: c.name, teamRef: c.ref, position: c.position, points: c.points })))
+    : [];
 
   // ── 05 · Form ──
   const formTop = season.form.slice(0, 6);
@@ -276,7 +326,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             sub={t('stakes.sub', { date: day(nextRace.date), races: season.racesLeft })}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-              {rivals.length > 0 && (
+              {titleDecided && (driverRuns.length > 0 || teamRuns.length > 0) && (
+                <div className="dusk-card soft-card p-5 lg:col-span-7 flex flex-col gap-4">
+                  <span className="dusk-label">{t('stakes.openKicker')}</span>
+                  <OpenRunList title={t('stakes.openDrivers')} runs={driverRuns} range={(from, to) => t('stakes.openRange', { from, to })} />
+                  <OpenRunList title={t('stakes.openConstructors')} runs={teamRuns} range={(from, to) => t('stakes.openRange', { from, to })} />
+                  <p className="m-0 text-[14px] text-[color:var(--dusk-ink-2)]">{t('stakes.openNote', { driverMax: pointsLeft, teamMax: season.teamPointsLeft })}</p>
+                  <p className="dusk-mono m-0 text-[10.5px] tracking-[0.04em] uppercase text-[color:var(--dusk-muted)]">{t('stakes.openSource', { round: lastRound })}</p>
+                </div>
+              )}
+              {!titleDecided && rivals.length > 0 && (
                 <div className="dusk-card soft-card p-5 lg:col-span-7 flex flex-col gap-3">
                   <span className="dusk-label">{t('stakes.kicker', { name: leader.surname })}</span>
                   <TitleRace

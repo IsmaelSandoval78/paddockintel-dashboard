@@ -1717,7 +1717,13 @@
       "editions": "{n, plural, one {Gran Premio} other {Grandes Premios}} desde {year}",
       "topWins": "{n, plural, one {victoria} other {victorias}} de {names}, el máximo",
       "recent": "Últimos ganadores",
-      "recentRow": "{year} {name} · desde P{grid}"
+      "recentRow": "{year} {name} · desde P{grid}",
+      "openKicker": "Lo que aún se decide",
+      "openDrivers": "Pilotos",
+      "openConstructors": "Constructores",
+      "openRange": "P{from}–P{to}",
+      "openNote": "Una posición sigue abierta mientras el de atrás esté a tiro del de adelante: quedan {driverMax} puntos para un piloto y {teamMax} para un equipo. Los empates se resuelven por victorias.",
+      "openSource": "Clasificaciones de pilotos y constructores en Supabase tras la ronda {round}"
     },
     "form": {
       "title": "Quién llega en forma",
