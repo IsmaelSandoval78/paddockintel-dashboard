@@ -1329,6 +1329,8 @@
     "mostMentioned": "Mais mencionados esta semana",
     "noItems": "Ainda não há histórias.",
     "originallyReportedBy": "Reportado originalmente por {source}",
+    "analysisBy": "Análise do PaddockIntel",
+    "sourceIs": "Fonte: {source}",
     "readOriginal": "Ler o artigo original →",
     "editorsNote": "Nota do editor",
     "editorsTake": "Análise do editor",

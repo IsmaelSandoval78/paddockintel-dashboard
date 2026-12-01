@@ -57,7 +57,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ loca
         kicker={`Feed · ${date}`}
         headline={headline}
         stats={stats}
-        footerLeft={t('originallyReportedBy', { source: item.source_name as string })}
+        footerLeft={
+          stats.length > 0
+            ? `${t('analysisBy')} · ${t('sourceIs', { source: item.source_name as string })}`
+            : t('originallyReportedBy', { source: item.source_name as string })
+        }
         footerRight={siteLabel(locale)}
       />
     ),
