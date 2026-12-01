@@ -135,8 +135,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // these aren't paired rows) -- confirmed the en/es/pt page all live and
     // return 200 for the same slug, but only the bare (en) URL was ever
     // listed here, leaving the es/pt page of every single issue unlisted.
+    // Weekly issues are EN/ES only (no PT edition; the /pt/ page shows the
+    // English text and is noindex), so they list en and es.
     const issueRoutes: MetadataRoute.Sitemap = (issues ?? []).flatMap((i) =>
-      ['en', 'es', 'pt'].map((locale) => ({
+      ['en', 'es'].map((locale) => ({
         url: localeUrl(MAGAZINE_BASE, locale, `/weekly/${i.slug as string}/`),
         lastModified: i.published_at ? new Date(i.published_at as string) : new Date(),
         changeFrequency: 'monthly' as const,

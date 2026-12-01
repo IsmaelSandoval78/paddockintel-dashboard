@@ -672,6 +672,7 @@
   },
   "digest": {
     "metaTitle": "Weekly Digest — PaddockIntel",
+    "issueMetaTitle": "Weekly Digest Vol. {n} · {count, plural, one {# F1 story} other {# F1 stories}} · {date}",
     "metaDescription": "Curated F1 and motorsport economics news with original synthesis. Every week, verified sources and first-party analysis.",
     "crumbHome": "Home",
     "headline": "F1 economics, weekly.",
