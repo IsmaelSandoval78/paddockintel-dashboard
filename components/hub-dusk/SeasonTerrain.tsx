@@ -73,10 +73,18 @@ function Chart({ series, totalRounds, leaderCode, rivalCode, rivalMax, labels, w
       {future && (
         <>
           <rect x={X(last)} y={PT} width={X(totalRounds) - X(last)} height={H - PT - PB} fill={`url(#hs-hatch-${id})`} />
+          {/* Under the hatch when it is wide enough to clear the last round's tick label; with only a
+              round or two left the hatch is too narrow, so the label sits above its top-right corner. */}
           {wide && (
-            <text x={(X(last) + X(totalRounds)) / 2} y={H - PB + 22} fontSize={fs - 2} fill={MUTED} textAnchor="middle" letterSpacing="0.08em">
-              {labels.pending}
-            </text>
+            X(totalRounds) - X(last) >= labels.pending.length * (fs - 2) * 0.72 + 32 ? (
+              <text x={(X(last) + X(totalRounds)) / 2} y={H - PB + 22} fontSize={fs - 2} fill={MUTED} textAnchor="middle" letterSpacing="0.08em">
+                {labels.pending}
+              </text>
+            ) : (
+              <text x={X(totalRounds)} y={PT - 6} fontSize={fs - 2} fill={MUTED} textAnchor="end" letterSpacing="0.08em">
+                {labels.pending}
+              </text>
+            )
           )}
         </>
       )}
