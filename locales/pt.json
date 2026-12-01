@@ -672,6 +672,7 @@
   },
   "digest": {
     "metaTitle": "Resumo Semanal — PaddockIntel",
+    "issueMetaTitle": "Resumo Semanal Vol. {n} · {count, plural, one {# história de F1} other {# histórias de F1}} · {date}",
     "metaDescription": "Notícias de economia da F1 e do automobilismo, com síntese própria. Toda semana, fontes verificadas e análise de primeira mão.",
     "crumbHome": "Início",
     "headline": "Economia da F1, toda semana.",

@@ -79,11 +79,32 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
   const { locale, 'issue-slug': slug } = await params;
   const issue = await getIssue(slug);
   if (!issue) return { title: 'Weekly Digest — PaddockIntel' };
-  const canonical = localeUrl(locale, `/weekly/${slug}/`);
+  const [t, format, items] = await Promise.all([
+    getTranslations({ locale, namespace: 'digest' }),
+    getFormatter({ locale }),
+    getItems(issue.id as string),
+  ]);
+  const path = `/weekly/${slug}/`;
+  const canonical = localeUrl(locale, path);
+  const date = format.dateTime(dayDate(issue.published_at as string), { month: 'short', day: 'numeric', year: 'numeric' });
+  // The issue text is EN/ES like the Feed items it collects (intro_synthesis has no ES column,
+  // so the ES description is built from the Spanish headlines).
+  const esHeadlines = items.map((it) => it.headline_es ?? it.headline).join(' · ');
+  const description =
+    locale === 'es'
+      ? esHeadlines.length > 155 && esHeadlines.lastIndexOf(' · ', 155) > 0
+        ? esHeadlines.slice(0, esHeadlines.lastIndexOf(' · ', 155))
+        : esHeadlines
+      : (issue.intro_synthesis as string);
   return {
-    title: `Digest Vol.${issueNumber(slug as string)} — PaddockIntel`,
-    description: (issue.intro_synthesis as string).slice(0, 145),
-    alternates: { canonical },
+    title: `${t('issueMetaTitle', { n: issueNumber(slug as string), count: items.length, date })} — PaddockIntel`,
+    description: description.slice(0, 155),
+    alternates: {
+      canonical,
+      languages: { en: localeUrl('en', path), es: localeUrl('es', path), 'x-default': localeUrl('en', path) },
+    },
+    // There is no PT edition: the /pt/ route renders the English text, so it stays out of the index.
+    ...(locale === 'pt' ? { robots: { index: false, follow: true } } : {}),
     openGraph: openGraphFor(canonical),
   };
 }
