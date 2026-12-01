@@ -199,7 +199,11 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
         'x-default': localeUrl('en', `/feed/${slug}/`),
       },
     },
-    openGraph: { url: canonical, images: [{ url: cardUrl(locale, slug), width: 1200, height: 675, alt: text.headline }] },
+    openGraph: {
+      url: canonical,
+      locale: locale === 'es' ? 'es_419' : 'en_US',
+      images: [{ url: cardUrl(locale, slug), width: 1200, height: 675, alt: text.headline }],
+    },
     twitter: { card: 'summary_large_image', images: [cardUrl(locale, slug)] },
   };
 }
@@ -266,6 +270,7 @@ export default async function FeedItemPage({ params }: { params: PageParams }) {
     '@type': 'NewsArticle',
     headline: text.headline,
     description: text.meta_description ?? text.our_summary,
+    inLanguage: locale === 'es' ? 'es' : 'en',
     datePublished: item.published_at,
     // A logged correction is the substantive change; otherwise re-ingesting an issue rewrites its
     // rows, so created_at is the item's last edit.
