@@ -233,6 +233,12 @@ export default async function FeedItemPage({ params }: { params: PageParams }) {
   // The Feed is EN/ES: an ES page shows the Spanish note, everything else the English one.
   const correctionNote = (c: { note: string; note_es?: string }) => (locale === 'es' && c.note_es ? c.note_es : c.note);
   const latestCorrection = corrections[0]?.date;
+  // A data-first item (one with stats of our own) is our analysis that cites a source, not a
+  // rewrite of someone else's story; older items without stats keep "Originally reported by".
+  const sourceLabel =
+    text.stats.length > 0
+      ? `${t('analysisBy')} · ${t('sourceIs', { source: item.source_name })}`
+      : t('originallyReportedBy', { source: item.source_name });
   // Date and time in the editorial time zone (America/New_York, lib/i18n/request.ts).
   const stamp = (iso: string) =>
     format.dateTime(new Date(iso), { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
@@ -349,7 +355,7 @@ export default async function FeedItemPage({ params }: { params: PageParams }) {
                 </span>
               )}
               <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="text-[color:var(--dusk-peach)] hover:underline">
-                {t('originallyReportedBy', { source: item.source_name })} ↗
+                {sourceLabel} ↗
               </a>
               <ShareButton url={pageUrl} title={text.headline} showLabel />
             </div>
@@ -458,7 +464,7 @@ export default async function FeedItemPage({ params }: { params: PageParams }) {
                 )}
 
                 <div className="mt-8 rounded-2xl px-5 py-4 bg-[color:var(--surface)] border border-[color:var(--border)] flex flex-wrap items-center justify-between gap-3 text-[15px]">
-                  <span>{t('originallyReportedBy', { source: item.source_name })}</span>
+                  <span>{sourceLabel}</span>
                   <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[color:var(--accent)] hover:underline">
                     {t('readOriginal')}
                   </a>

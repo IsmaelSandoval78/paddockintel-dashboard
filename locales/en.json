@@ -1327,6 +1327,8 @@
     "mostMentioned": "Most mentioned this week",
     "noItems": "No stories yet.",
     "originallyReportedBy": "Originally reported by {source}",
+    "analysisBy": "PaddockIntel analysis",
+    "sourceIs": "Source: {source}",
     "readOriginal": "Read the original article →",
     "editorsNote": "Editor's note",
     "editorsTake": "Editor's take",
