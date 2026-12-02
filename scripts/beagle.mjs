@@ -80,6 +80,10 @@ const FEEDS = [
   // Apex newsonf1.com 301s to www and the hop alone eats most of the 10s timeout.
   { name: 'NewsOnF1', url: 'https://www.newsonf1.com/feed/' },
   { name: 'F1 Beyond The Grid', url: 'https://audioboom.com/channels/4964339.rss' },
+  // Pirelli's newsroom feed (added 2026-12-02): race previews, compound nominations and the
+  // post-session tyre notes. It also carries cycling, moto and finance releases; those carry no
+  // F1 entity: they never rank, and show up only in the DEBUG single-source list.
+  { name: 'Pirelli', url: 'https://press.pirelli.com/feed/' },
 ];
 
 function decodeEntities(str) {
