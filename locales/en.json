@@ -374,6 +374,21 @@
     }
   },
   "driverDetail": {
+    "meta": {
+      "title": "{name} F1 Stats: {wins, plural, one {# Win} other {# Wins}}, {podiums, plural, one {# Podium} other {# Podiums}}",
+      "description": "{name} in Formula 1: {races, plural, one {# start} other {# starts}} ({first}–{last}), {wins, plural, one {# win} other {# wins}}, {podiums, plural, one {# podium} other {# podiums}}, {poles, plural, one {# pole} other {# poles}} and {titles, plural, =0 {no world titles} one {# world title} other {# world titles}}."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "winsQ": "How many F1 races has {name} won?",
+      "winsA": "{name} has won {wins, plural, one {# Formula 1 Grand Prix} other {# Formula 1 Grands Prix}} from {races, plural, one {# start} other {# starts}} between {first} and {last}, a win rate of {pct}%, with {podiums, plural, one {# podium} other {# podiums}} and {poles, plural, one {# pole position} other {# pole positions}}.",
+      "titlesQ": "How many world championships has {name} won?",
+      "titlesAYes": "{name} has won {titles, plural, one {# Formula 1 Drivers' World Championship} other {# Formula 1 Drivers' World Championships}}: {years}.",
+      "titlesANo": "{name} has no Formula 1 Drivers' World Championship in a completed season. Best championship finish: P{best} in {bestYear}.",
+      "titlesANone": "{name} has no Formula 1 Drivers' World Championship in a completed season.",
+      "racesQ": "How many seasons has {name} raced in F1?",
+      "racesA": "{name} raced in Formula 1 from {first} to {last}, {seasons, plural, one {# season} other {# seasons}} and {races, plural, one {# start} other {# starts}}, with {teamCount, plural, one {# team} other {# teams}}: {teams}."
+    },
     "breadcrumb": {
       "drivers": "Drivers"
     },

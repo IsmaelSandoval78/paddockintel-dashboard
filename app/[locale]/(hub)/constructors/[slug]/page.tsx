@@ -128,6 +128,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
       languages: {
         en: localeUrl('en', `/constructors/${slug}`),
         es: localeUrl('es', `/constructors/${slug}`),
+        pt: localeUrl('pt', `/constructors/${slug}`),
         'x-default': localeUrl('en', `/constructors/${slug}`),
       },
     },

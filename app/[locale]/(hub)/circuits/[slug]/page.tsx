@@ -65,6 +65,7 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
       languages: {
         en: localeUrl('en', `/circuits/${slug}`),
         es: localeUrl('es', `/circuits/${slug}`),
+        pt: localeUrl('pt', `/circuits/${slug}`),
         'x-default': localeUrl('en', `/circuits/${slug}`),
       },
     },
