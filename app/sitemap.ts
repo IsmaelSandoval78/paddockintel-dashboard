@@ -237,9 +237,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from('constructors').select('constructor_ref'),
   ]);
 
-  // Same EN/ES pattern as the magazine side — one row per ref, no locale
-  // filter needed (generateStaticParams on these [slug] pages doesn't filter
-  // by locale either, every ref is valid in both).
+  // One row per ref and locale, no locale filter needed (generateStaticParams
+  // on these [slug] pages doesn't filter by locale either, every ref is valid
+  // in all three). The pt pages are translated and return 200 (checked live
+  // 2026-12-02 on drivers/hamilton, circuits/monza, constructors/ferrari),
+  // so they're listed too, matching their hreflang.
   const entityRoutes = (
     refs: (string | null)[],
     path: 'circuits' | 'drivers' | 'constructors',
@@ -250,6 +252,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return [
         { url: `${HUB_BASE}/${path}/${ref}/`,     lastModified: new Date(), changeFrequency: 'monthly' as const, priority },
         { url: `${HUB_BASE}/es/${path}/${ref}/`,  lastModified: new Date(), changeFrequency: 'monthly' as const, priority: priority - 0.05 },
+        { url: `${HUB_BASE}/pt/${path}/${ref}/`,  lastModified: new Date(), changeFrequency: 'monthly' as const, priority: priority - 0.05 },
       ];
     });
 

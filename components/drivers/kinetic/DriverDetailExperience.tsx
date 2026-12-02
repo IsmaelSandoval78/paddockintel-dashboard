@@ -75,6 +75,7 @@ export interface DriverDetailProps {
   maxConRaces: number;
   circuitRecords: CircuitRecord[];
   careerHistory: CareerStageRow[];
+  faq: { q: string; a: string }[];
 }
 
 // ─── Orchestrator ──────────────────────────────────────────────────
@@ -93,6 +94,7 @@ export default function DriverDetailExperience({
   maxConRaces,
   circuitRecords,
   careerHistory,
+  faq,
 }: DriverDetailProps) {
   const t = useTranslations('driverDetail');
   const mainRef = useRef<HTMLElement>(null);
@@ -501,6 +503,24 @@ export default function DriverDetailExperience({
             <span className="font-mono text-[11px] text-text-3 ml-1 tabular-nums">{careerHistory.length}</span>
           </div>
           <CareerPathTimeline rows={careerHistory} />
+        </section>
+      )}
+
+      {/* ── 08 · FAQ (same Q&A as the page's FAQPage structured data) ── */}
+      {faq.length > 0 && (
+        <section className="driver-section border-b border-border" aria-labelledby="driver-faq-title">
+          <div className="px-6 py-3 border-b border-border flex items-baseline gap-2">
+            <span className="font-mono text-xs text-text-2 leading-none">08 ·</span>
+            <h2 id="driver-faq-title" className="text-[13px] font-medium text-text-2">{t('faq.title')}</h2>
+          </div>
+          <div className="px-6">
+            {faq.map((item, i) => (
+              <details key={i} className={i > 0 ? 'border-t border-border-subtle' : undefined}>
+                <summary className="py-3.5 text-[15px] font-medium text-text-1 cursor-pointer">{item.q}</summary>
+                <p className="m-0 pb-3.5 text-[14.5px] leading-[1.6] text-text-2 tabular-nums">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
       )}
 

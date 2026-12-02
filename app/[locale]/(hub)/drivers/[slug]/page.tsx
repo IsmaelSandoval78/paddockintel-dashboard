@@ -45,20 +45,46 @@ export async function generateMetadata({
   const supabase = createClient();
   const { data } = await supabase
     .from('drivers')
-    .select('forename, surname, nationality')
+    .select('id, forename, surname, nationality')
     .eq('driver_ref', slug)
     .single();
   if (!data) return { title: 'Driver — PaddockIntel' };
   const name = `${data.forename as string} ${data.surname as string}`;
   const canonical = localeUrl(locale, `/drivers/${slug}`);
+  const [{ data: s }, t] = await Promise.all([
+    supabase
+      .from('driver_stats')
+      .select('races, wins, podiums, poles, championships, first_year, last_year')
+      .eq('driver_id', data.id as number)
+      .single(),
+    getTranslations({ locale, namespace: 'driverDetail.meta' }),
+  ]);
+  // Title and description carry the driver's own numbers, in the page's language, so the
+  // en/es/pt pages are distinct and answer the "how many wins" query in the snippet itself.
+  const title = s
+    ? t('title', { name, wins: s.wins as number, podiums: s.podiums as number })
+    : name;
+  const description = s
+    ? t('description', {
+        name,
+        races: s.races as number,
+        first: s.first_year as number,
+        last: s.last_year as number,
+        wins: s.wins as number,
+        podiums: s.podiums as number,
+        poles: s.poles as number,
+        titles: s.championships as number,
+      })
+    : `Career statistics, season records, and win history for ${name} (${data.nationality as string}).`;
   return {
-    title: `${name} — PaddockIntel`,
-    description: `Career statistics, season records, and win history for ${name} (${data.nationality as string}).`,
+    title: `${title} — PaddockIntel`,
+    description,
     alternates: {
       canonical,
       languages: {
         en: localeUrl('en', `/drivers/${slug}`),
         es: localeUrl('es', `/drivers/${slug}`),
+        pt: localeUrl('pt', `/drivers/${slug}`),
         'x-default': localeUrl('en', `/drivers/${slug}`),
       },
     },
@@ -609,6 +635,67 @@ export default async function DriverDetailPage({
 
   const maxConRaces = constructorRows[0]?.races ?? 1;
 
+  // ─── Assemble: FAQ (visible section + FAQPage structured data) ──────────
+
+  // Best finish only from completed seasons (standings exist at that season's finale), so a
+  // season in progress never reads as a final result.
+  const completedYears = new Set(
+    [...lastRacePerYear.keys()].filter((y) => {
+      const finaleId = finaleByYear.get(y);
+      return finaleId !== undefined && standingsByRaceId.has(finaleId);
+    })
+  );
+  const bestSeason = seasonRows
+    .filter((r) => completedYears.has(r.year) && r.position !== null)
+    .sort((a, b) => (a.position as number) - (b.position as number) || a.year - b.year)[0];
+  const faqVars = {
+    name: driverName,
+    wins: stats.wins as number,
+    races: stats.races as number,
+    podiums: stats.podiums as number,
+    poles: stats.poles as number,
+    first: stats.first_year as number,
+    last: stats.last_year as number,
+  };
+  const faq = [
+    {
+      q: t('faq.winsQ', { name: driverName }),
+      a: t('faq.winsA', {
+        ...faqVars,
+        pct: new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(
+          stats.races > 0 ? ((stats.wins as number) / (stats.races as number)) * 100 : 0
+        ),
+      }),
+    },
+    {
+      q: t('faq.titlesQ', { name: driverName }),
+      a:
+        championshipYears.length > 0
+          ? t('faq.titlesAYes', { name: driverName, titles: championshipYears.length, years: championshipYears.join(', ') })
+          : bestSeason
+            ? t('faq.titlesANo', { name: driverName, best: bestSeason.position as number, bestYear: bestSeason.year })
+            : t('faq.titlesANone', { name: driverName }),
+    },
+    {
+      q: t('faq.racesQ', { name: driverName }),
+      a: t('faq.racesA', {
+        ...faqVars,
+        seasons: new Set(seasonRows.map((r) => r.year)).size,
+        teamCount: constructorRows.length,
+        teams: constructorRows.map((c) => c.name).join(', '),
+      }),
+    },
+  ];
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   // ─── Win % ────────────────────────────────────────────────────────────────
 
   const winPct =
@@ -627,6 +714,10 @@ export default async function DriverDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <DriverDetailExperience
         driver={{
@@ -659,6 +750,7 @@ export default async function DriverDetailPage({
         maxConRaces={maxConRaces}
         circuitRecords={circuitRecords}
         careerHistory={careerHistory}
+        faq={faq}
       />
     </>
   );

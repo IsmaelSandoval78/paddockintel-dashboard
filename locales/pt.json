@@ -374,6 +374,21 @@
     }
   },
   "driverDetail": {
+    "meta": {
+      "title": "{name}: estatísticas na F1, {wins, plural, one {# vitória} other {# vitórias}} e {podiums, plural, one {# pódio} other {# pódios}}",
+      "description": "{name} na Fórmula 1: {races, plural, one {# largada} other {# largadas}} ({first}–{last}), {wins, plural, one {# vitória} other {# vitórias}}, {podiums, plural, one {# pódio} other {# pódios}}, {poles, plural, one {# pole} other {# poles}} e {titles, plural, =0 {nenhum título mundial} one {# título mundial} other {# títulos mundiais}}."
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "winsQ": "Quantas corridas de F1 {name} venceu?",
+      "winsA": "{name} venceu {wins, plural, one {# Grande Prêmio de Fórmula 1} other {# Grandes Prêmios de Fórmula 1}} em {races, plural, one {# largada} other {# largadas}} entre {first} e {last}, {pct} % de vitórias, com {podiums, plural, one {# pódio} other {# pódios}} e {poles, plural, one {# pole position} other {# pole positions}}.",
+      "titlesQ": "Quantos campeonatos mundiais {name} venceu?",
+      "titlesAYes": "{name} venceu {titles, plural, one {# Campeonato Mundial de Pilotos de Fórmula 1} other {# Campeonatos Mundiais de Pilotos de Fórmula 1}}: {years}.",
+      "titlesANo": "{name} não tem nenhum Campeonato Mundial de Pilotos de Fórmula 1 em uma temporada encerrada. Melhor resultado no campeonato: {best}º em {bestYear}.",
+      "titlesANone": "{name} não tem nenhum Campeonato Mundial de Pilotos de Fórmula 1 em uma temporada encerrada.",
+      "racesQ": "Quantas temporadas {name} correu na F1?",
+      "racesA": "{name} correu na Fórmula 1 de {first} a {last}: {seasons, plural, one {# temporada} other {# temporadas}} e {races, plural, one {# largada} other {# largadas}}, com {teamCount, plural, one {# equipe} other {# equipes}}: {teams}."
+    },
     "breadcrumb": {
       "drivers": "Pilotos"
     },
