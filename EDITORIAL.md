@@ -60,7 +60,9 @@ decision), the re-ingest carries a dated entry in `corrections` that says what c
 `corrections: [{ date: "<ISO 8601>", note: "<what changed>" }]` in an article's frontmatter, and
 `{ date, note, note_es }` on a Feed item. It shows under the byline as "Updated …" with the full
 list, and it sets `dateModified`. Typo and style fixes don't get an entry; a changed fact always
-does. /about promises this, and Google News weighs it.
+does. /about promises this, and Google News weighs it. To correct one published item or article
+in place, `scripts/correct-item.ts` edits only its text fields and always appends the dated entry
+(it refuses a change without one).
 
 ---
 
