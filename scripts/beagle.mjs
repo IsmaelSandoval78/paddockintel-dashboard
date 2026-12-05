@@ -136,6 +136,32 @@ async function fetchFeed({ name, url }) {
   }
 }
 
+// Formula1.com's RSS carries no pubDate, but each article page has a schema.org datePublished.
+// Without it the radar can neither drop that feed's stale items nor time its stories against ours.
+const PAGE_DATE_FEEDS = new Set(['Formula1.com']);
+const PAGE_DATE_LIMIT = 40;
+
+async function fillPageDates(feed) {
+  if (!PAGE_DATE_FEEDS.has(feed.name)) return;
+  const missing = feed.items.filter((i) => !i.pubDate).slice(0, PAGE_DATE_LIMIT);
+  await Promise.all(
+    missing.map(async (item) => {
+      try {
+        const res = await fetch(item.link, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (PaddockIntel news radar; +https://paddockintel.com)' },
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) return;
+        const m = (await res.text()).match(/"datePublished"\s*:\s*"([^"]+)"/);
+        const d = m ? new Date(m[1]) : null;
+        if (d && !isNaN(d.getTime())) item.pubDate = d;
+      } catch {
+        // Leave the item undated, as before.
+      }
+    }),
+  );
+}
+
 function readEnvVar(env, name) {
   return env.match(new RegExp(`${name}=(.*)`))[1].trim().replace(/^"(.*)"$/, '$1');
 }
@@ -202,6 +228,7 @@ async function main() {
     loadEntityDictionary(),
     Promise.all(FEEDS.map(fetchFeed)),
   ]);
+  await Promise.all(feedResults.map(fillPageDates));
 
   const failed = feedResults.filter((f) => f.error);
   if (failed.length > 0) {
