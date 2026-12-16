@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 
 export type GlossarySource = { name: string; url: string };
 export type GlossaryDepth = 'eli5' | 'technical' | 'fia';
@@ -48,7 +48,7 @@ export async function getGlossaryTerm(
   depth: GlossaryDepth = 'eli5'
 ): Promise<GlossaryTermRow | null> {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('glossary_terms')
     .select(TERM_SELECT)
     .eq('locale', locale)
@@ -58,6 +58,7 @@ export async function getGlossaryTerm(
     .order('depth', { ascending: true }) // 'eli5' < 'technical' alphabetically
     .limit(1)
     .maybeSingle();
+  throwIfReadFailed(error);
   return (data as GlossaryTermRow | null) ?? null;
 }
 
