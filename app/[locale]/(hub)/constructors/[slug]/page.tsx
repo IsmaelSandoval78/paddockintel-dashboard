@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { finaleRaceIdByYear } from '@/lib/seasonFinale';
 import { Link } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
@@ -145,12 +145,13 @@ export default async function ConstructorDetailPage({ params }: { params: PagePa
   const supabase = createClient();
 
   // Batch 1 — constructor by slug
-  const { data: constructorRaw } = await supabase
+  const { data: constructorRaw, error: constructorError } = await supabase
     .from('constructors')
     .select('id, constructor_ref, name, nationality')
     .eq('constructor_ref', slug)
     .single();
 
+  throwIfReadFailed(constructorError);
   if (!constructorRaw) notFound();
 
   const constructor = {

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { finaleRaceIdByYear } from '@/lib/seasonFinale';
 import { Link } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
@@ -105,12 +105,13 @@ export default async function DriverDetailPage({
   const supabase = createClient();
 
   // Batch 1 — driver by slug
-  const { data: driverRaw } = await supabase
+  const { data: driverRaw, error: driverError } = await supabase
     .from('drivers')
     .select('id, driver_ref, forename, surname, code, number, nationality, dob')
     .eq('driver_ref', slug)
     .single();
 
+  throwIfReadFailed(driverError);
   if (!driverRaw) notFound();
 
   const driver = {

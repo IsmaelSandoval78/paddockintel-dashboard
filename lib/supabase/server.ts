@@ -36,6 +36,14 @@ export function createClient(revalidate = 300) {
   return createSupabaseClient(url, key, { global: { fetch: cachedFetch } });
 }
 
+// A failed read is not a missing row. Pages turn a null row into notFound(), and ISR then caches
+// a 404 + noindex for a page that exists: that is what Google got from the Feed while the database
+// was down on 2026-12-15. Throwing instead keeps ISR serving the last good page, and a first render
+// becomes a 500 that crawlers retry. PGRST116 is .single() finding no row, a real "not found".
+export function throwIfReadFailed(error: { code?: string; message: string } | null): void {
+  if (error && error.code !== 'PGRST116') throw new Error(`Supabase read failed: ${error.message}`);
+}
+
 // Uncached: every read goes to Postgres.
 export function createFreshClient() {
   const { url, key } = credentials();
