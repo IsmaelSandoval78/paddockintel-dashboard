@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, getFormatter } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { Link } from '@/lib/i18n/navigation';
 import { SITE_URL } from '@/lib/site-url';
 import { duskSans } from '../../../(blog)/dusk-font';
@@ -25,13 +25,14 @@ type Recap = { id: string; slug: string; published_at: string; intro_synthesis: 
 
 async function getRecap(slug: string) {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('digest_issues')
     .select('id, slug, published_at, intro_synthesis')
     .eq('slug', slug)
     .eq('series', 'recap')
     .eq('status', 'published')
     .maybeSingle();
+  throwIfReadFailed(error);
   return data as Recap | null;
 }
 

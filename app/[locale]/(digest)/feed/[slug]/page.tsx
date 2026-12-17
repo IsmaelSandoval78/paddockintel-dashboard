@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, getFormatter, setRequestLocale } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { Link } from '@/lib/i18n/navigation';
 import ShareButton from '@/components/ui/ShareButton';
 import ShareBar from '@/components/ui/ShareBar';
@@ -118,7 +118,7 @@ function localize(item: FeedItem, locale: string) {
 
 async function getItem(slug: string): Promise<FeedItem | null> {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('digest_items')
     .select(
       `id, slug, source_name, source_url, headline, headline_es, our_summary, our_summary_es,
@@ -130,6 +130,7 @@ async function getItem(slug: string): Promise<FeedItem | null> {
     .eq('digest_issues.status', 'published')
     .eq('digest_issues.series', 'newsletter')
     .single();
+  throwIfReadFailed(error);
   return data as FeedItem | null;
 }
 

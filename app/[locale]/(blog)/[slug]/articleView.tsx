@@ -3,7 +3,7 @@ import { draftMode, cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { Link } from '@/lib/i18n/navigation';
 import ShareButton from '@/components/ui/ShareButton';
 import ShareBar from '@/components/ui/ShareBar';
@@ -65,7 +65,8 @@ async function getArticle(locale: string, slug: string, isDraft: boolean) {
 
   if (!isDraft) query = query.eq('status', 'published');
 
-  const { data } = await query.single();
+  const { data, error } = await query.single();
+  throwIfReadFailed(error);
   return data;
 }
 

@@ -1,7 +1,7 @@
 // Circuit page, "the story of a track" (docs/DECISION-2026-10-11-home-dusk.md, circuit section):
 // everything the page shows, read from Supabase. Each chapter is null or empty when its data is
 // missing, and the page hides it -- never a placeholder or an older value.
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { editorialToday } from '@/lib/dates';
 
 
@@ -74,11 +74,12 @@ export async function getCircuitStory(slug: string): Promise<CircuitStory | null
   const supabase = createClient();
   const today = editorialToday();
 
-  const { data: c } = await supabase
+  const { data: c, error } = await supabase
     .from('circuits')
     .select('id, circuit_ref, name, location, country, lat, lng, alt')
     .eq('circuit_ref', slug)
     .single();
+  throwIfReadFailed(error);
   if (!c) return null;
   const circuit = {
     id: c.id as number,

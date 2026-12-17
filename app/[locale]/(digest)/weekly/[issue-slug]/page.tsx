@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, getFormatter } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { Link } from '@/lib/i18n/navigation';
 import FeedLink from '@/components/ui/FeedLink';
 import { readFeaturedStats } from '@/lib/hookDeliver';
@@ -30,12 +30,13 @@ type DigestItem = {
 
 async function getIssue(slug: string) {
   const supabase = createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('digest_issues')
     .select('id, slug, published_at, intro_synthesis')
     .eq('slug', slug)
     .eq('series', 'newsletter')
     .single();
+  throwIfReadFailed(error);
   return data;
 }
 

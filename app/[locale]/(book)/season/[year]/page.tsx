@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, throwIfReadFailed } from '@/lib/supabase/server';
 import { SITE_URL } from '@/lib/site-url';
 import { openGraphFor } from '@/lib/seo';
 
@@ -12,17 +12,19 @@ type PageParams = Promise<{ locale: string; year: string }>;
 async function getChapters(year: number, locale: string) {
   const supabase = createClient();
 
-  const { data: races } = await supabase.from('races').select('id').eq('year', year);
+  const { data: races, error: racesError } = await supabase.from('races').select('id').eq('year', year);
+  throwIfReadFailed(racesError);
   const raceIds = (races ?? []).map((r) => r.id as number);
   if (raceIds.length === 0) return [];
 
-  const { data: articles } = await supabase
+  const { data: articles, error: articlesError } = await supabase
     .from('articles')
     .select('id, title, body_markdown, published_at')
     .in('race_id', raceIds)
     .eq('locale', locale)
     .eq('status', 'published')
     .order('published_at', { ascending: true });
+  throwIfReadFailed(articlesError);
 
   return articles ?? [];
 }
